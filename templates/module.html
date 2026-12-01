@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ module.title }} | PyLearn</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fc;
+            color: #252544;
+            line-height: 1.7;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: #6254d9;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back {
+            color: #6254d9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .lesson-banner {
+            background: linear-gradient(120deg, #29266d, #7567e8);
+            color: white;
+            padding: 40px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .lesson-banner h1 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        }
+
+        .lesson-card h2 {
+            color: #5145bd;
+            margin-bottom: 15px;
+        }
+
+        .lesson-card h3 {
+            color: #5145bd;
+            margin: 18px 0 8px;
+        }
+
+        .lesson-card p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .lesson-card ul {
+            padding-left: 25px;
+            margin-top: 10px;
+        }
+
+        .lesson-card li {
+            margin-bottom: 8px;
+        }
+
+        pre {
+            background: #22223f;
+            color: #e8e8ff;
+            padding: 22px;
+            border-radius: 10px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin-top: 12px;
+        }
+
+        .output {
+            background: #eaf8ef;
+            color: #176c35;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+        }
+
+        .practice-button {
+            display: inline-block;
+            background: #6254d9;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .practice-button:hover {
+            background: #4940af;
+        }
+
+        footer {
+            background: #25234d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            .lesson-banner h1 {
+                font-size: 26px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo">PyLearn</a>
+        <a href="/" class="back">Back to Home</a>
+    </header>
+
+    <main class="container">
+
+        <section class="lesson-banner">
+            <p>PYTHON LEARNING - MODULE {{ module.id }}</p>
+            <h1>{{ module.title }}</h1>
+            <p>{{ module.description }}</p>
+        </section>
+
+        <section class="lesson-card">
+            <h2>1. Introduction</h2>
+            <p>{{ module.overview }}</p>
+        </section>
+
+        {% if module.extra_sections %}
+
+        {% for section in module.extra_sections %}
+
+        <section class="lesson-card">
+
+            <h2>{{ section.heading }}</h2>
+
+            {% if section.get("text") %}
+    <p>{{ section.get("text") }}</p>
+{% endif %}
+
+{% if section.get("items") %}
+    <ul>
+        {% for item in section.get("items") %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+            {% if section.code %}
+            <h3>Python Example</h3>
+            <pre><code>{{ section.code }}</code></pre>
+            {% endif %}
+
+            {% if section.output %}
+            <h3>Expected Output</h3>
+            <pre class="output">{{ section.output }}</pre>
+            {% endif %}
+
+        </section>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% if module.history or module.features or module.applications or module.syntax %}
+
+        <section class="lesson-card">
+            <h2>Additional Learning</h2>
+
+            {% if module.history %}
+            <h3>History of Python</h3>
+            <p>{{ module.history }}</p>
+            {% endif %}
+
+            {% if module.features %}
+            <h3>Features of Python</h3>
+            <ul>
+                {% for feature in module.features %}
+                <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if module.applications %}
+            <h3>Applications of Python</h3>
+            <ul>
+                {% for application in module.applications %}
+                <li>{{ application }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if module.syntax %}
+            <h3>Python Syntax</h3>
+            <pre><code>{{ module.syntax }}</code></pre>
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+        <section class="lesson-card">
+            <h2>Topics Covered</h2>
+
+            <ul>
+                {% for topic in module.topics %}
+                <li>{{ topic }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="lesson-card">
+            <h2>Python Code Example</h2>
+
+            <p>Study the following Python program carefully:</p>
+
+            <pre><code>{{ module.example }}</code></pre>
+        </section>
+
+        <section class="lesson-card">
+            <h2>Expected Output</h2>
+
+            <pre class="output">{{ module.output }}</pre>
+        </section>
+
+        <section class="lesson-card">
+            <h2>What You Learned</h2>
+
+            <p>
+                You have explored the main concepts of this module.
+                Practise the examples and understand how Python code
+                works before moving to the next lesson.
+            </p>
+        </section>
+
+        <div style="margin: 30px 0;">
+
+            <a href="{{ url_for('module_practice', module_id=module.id) }}"
+               class="practice-button">
+                Start Practice Questions
+            </a>
+
+            <a href="/" class="back">Back to All Modules</a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>PyLearn - Learn | Practice | Improve</p>
+    </footer>
+
+</body>
+</html>

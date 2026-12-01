@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Learning Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fc;
+            color: #252544;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6254d9;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #29266d, #7567e8);
+            color: white;
+            margin: 40px auto;
+            width: 84%;
+            padding: 65px 45px;
+            border-radius: 18px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin: 18px 0;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 13px 24px;
+            background: white;
+            color: #5145bd;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modules {
+            width: 84%;
+            margin: 55px auto;
+        }
+
+        .modules h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .module-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #e8e7f2;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+        .module-number {
+            color: #6254d9;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .card h3 {
+            margin: 16px 0;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #707080;
+            line-height: 1.6;
+            min-height: 70px;
+        }
+
+        .level {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 7px 13px;
+            background: #eeecff;
+            color: #5145bd;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        footer {
+            background: #25234d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+<header>
+    <div class="logo">PyLearn</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#modules">Modules</a>
+
+        {% if session.get('student_id') %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+
+    <section class="hero">
+
+        <p>WELCOME TO PYTHON LEARNING PLATFORM</p>
+
+        <h1>Learn Python From Zero to Hero</h1>
+
+        <p>
+            Start your programming journey with easy lessons,
+            practical examples and interactive learning.
+        </p>
+
+        <button onclick="document.getElementById('modules').scrollIntoView({behavior:'smooth'})">
+            Explore Modules
+        </button>
+
+    </section>
+
+    <section class="modules" id="modules">
+
+        <h2>Our Learning Modules</h2>
+
+        <p class="subtitle">
+            Explore our 7 modules and improve your Python skills.
+        </p>
+
+        <div class="module-grid">
+
+            {% for module in modules %}
+
+            <a href="{{ url_for('module_detail', module_id=module.id) }}"
+   class="module-link">
+
+    <div class="card">
+
+        <span class="module-number">
+            MODULE {{ module.id }}
+        </span>
+
+        <h3>{{ module.title }}</h3>
+
+        <p>{{ module.description }}</p>
+
+        <span class="level">
+            Beginner Learning
+        </span>
+
+    </div>
+
+</a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Python Learning Platform</p>
+        <p>Learn | Practice | Improve</p>
+    </footer>
+
+</body>
+</html>

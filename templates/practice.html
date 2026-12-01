@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Practice | PyLearn</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fc;
+            color: #252544;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: #6254d9;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back {
+            color: #6254d9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            background: linear-gradient(120deg, #29266d, #7567e8);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        }
+
+        .question-card h3 {
+            color: #5145bd;
+            margin-bottom: 17px;
+        }
+
+        .option {
+            display: block;
+            background: #f5f5fc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eeecff;
+        }
+
+        .option input {
+            margin-right: 10px;
+            accent-color: #6254d9;
+        }
+
+        .submit-button {
+            background: #6254d9;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #4940af;
+        }
+
+        .result {
+            background: #eaf8ef;
+            color: #176c35;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .result h2 {
+            margin-bottom: 10px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .correct {
+            background: #e7f8ed;
+            color: #176c35;
+            border-left: 5px solid #22a447;
+        }
+
+        .wrong {
+            background: #fff0f0;
+            color: #b42323;
+            border-left: 5px solid #dc4040;
+        }
+
+        footer {
+            background: #25234d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .page-title h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="/" class="logo">PyLearn</a>
+        <a href="/module/{{ module.id }}" class="back">
+            Back to Lesson
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="page-title">
+            <h1>Practice Questions</h1>
+            <p>{{ module.title }}</p>
+            <p>Answer all questions and check your knowledge!</p>
+        </section>
+
+        {% if score is not none %}
+
+        <section class="result">
+            <h2>Your Quiz Result</h2>
+
+            <h3>Your Score: {{ score }} / {{ questions|length }}</h3>
+
+            <p>You have successfully submitted your answers!</p>
+        </section>
+
+        {% endif %}
+
+        <form method="POST">
+
+            {% for question in questions %}
+
+            {% set question_index = loop.index0 %}
+
+            <section class="question-card">
+
+                <h3>
+                    Question {{ loop.index }}:
+                    {{ question.question }}
+                </h3>
+
+                {% for option in question.options %}
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question_index }}"
+                        value="{{ option }}"
+                        required
+                        {% if score is not none %}disabled{% endif %}
+                    >
+
+                    {{ option }}
+
+                </label>
+
+                {% endfor %}
+
+                {% if score is not none %}
+
+                {% if results[question_index].is_correct %}
+
+                <div class="feedback correct">
+                    <strong>Correct Answer!</strong>
+                    <p>Excellent! Your answer is correct.</p>
+                </div>
+
+                {% else %}
+
+                <div class="feedback wrong">
+                    <strong>Incorrect Answer!</strong>
+
+                    <p>
+                        Your answer:
+                        {{ results[question_index].selected_answer }}
+                    </p>
+
+                    <p>
+                        Correct answer:
+                        <strong>{{ results[question_index].correct_answer }}</strong>
+                    </p>
+                </div>
+
+                {% endif %}
+
+                {% endif %}
+
+            </section>
+
+            {% endfor %}
+
+            {% if score is none %}
+
+            <button type="submit" class="submit-button">
+                Submit Answers
+            </button>
+
+            {% else %}
+
+            <a href="/module/{{ module.id }}/practice"
+               class="submit-button"
+               style="display:inline-block;text-decoration:none;">
+                Try Again
+            </a>
+
+            {% endif %}
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>PyLearn - Learn | Practice | Improve</p>
+    </footer>
+
+</body>
+</html>
